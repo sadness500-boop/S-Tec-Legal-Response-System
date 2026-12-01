@@ -114,7 +114,7 @@ async function makeWorkerDocx(p, w) {
   ch.push(P([R(`관련 문서 ${p.docNo}   ·   작성일 ${fmtD(kstNow())}   ·   작성 ${f.dept}${f.author ? ' ' + f.author : ''}`, { size: 17, color: C.gray })],
     { align: docx.AlignmentType.CENTER, after: 200, border: { bottom: { style: docx.BorderStyle.DOUBLE, size: 6, color: K.ink, space: 6 } } }));
   ch.push(boxPara([P([R('□ 주요 보고내용', { size: 22, bold: true, color: C.brick })], { after: 80 })].concat([
-    `대상: ${w.name}${w.role ? ' (' + w.role + ')' : ''} — ${f.client}${st ? ' · ' + st.br + '지사' : ''}`,
+    `대상: ${w.name}${w.role ? ' (' + w.role + ')' : ''} — ${f.client}${st ? ' · ' + siteBr(st) : ''}`,
     `위반: ${p.names.join(' · ')} (${w.repeatLabel})`,
     `권고 조치: ${R0.n}(${R0.s})${w.level !== w.rec ? `  →  결정(안): ${L.n}(${L.s})` : ''}`,
     `절차: 경위서 징구(D+0) → 소명(D+1) → ${w.level >= 3 ? '징계위원회' : '조치 결정'}(D+3) → 서면 통지(D+5) → 사후관리(D+30)`
