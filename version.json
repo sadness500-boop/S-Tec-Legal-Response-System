@@ -1,7 +1,7 @@
 {
-  "version": "1.1.5",
-  "date": "2026-11-25",
-  "note": "「사안 내용 (상대방 주장·경위)」 🎙 음성 입력 — 말하면 글로 입력(크롬·엣지), 지원하지 않는 기기는 키보드 음성 입력 안내",
-  "html": "releases/S-Tec-Legal-Response-System_v1.1.5.html",
-  "apk": "releases/S-Tec-Legal-Response-System_v1.1.5.apk"
+  "version": "1.2.0",
+  "date": "2026-12-25",
+  "note": "👥 인원명부 연동 — 「관련 근무자」 · 근무자 조치 문서의 대상 근무자를 통합관리 콘솔 사원명부에서 고르면 직책 · 입사일 · 근무형태 자동 입력",
+  "html": "releases/S-Tec-Legal-Response-System_v1.2.0.html",
+  "apk": "releases/S-Tec-Legal-Response-System_v1.2.0.apk"
 }
