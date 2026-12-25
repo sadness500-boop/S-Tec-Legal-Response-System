@@ -46,6 +46,9 @@ function readWorker(p) {
     extras: [...document.querySelectorAll('#wExtras input:checked')].map(i => i.value)
   };
 }
+/* v1.12 「관련 근무자」 칸 — 👥 인원명부(통합관리 콘솔)에서 그 사업장 인원을 골라 넣기 */
+document.addEventListener('focusin', ev => { const t = ev.target; if (!t || t.id !== 'f_workers' || !window.StecMaster || !StecMaster.rosterAttach) return;
+  StecMaster.rosterAttach('stlr', t, (document.getElementById('f_client') || {}).value || ''); });
 function renderWorkerForm() {
   const p = state.plan; if (!p) return;
   const box = $('#workerBox');
@@ -69,6 +72,10 @@ function renderWorkerForm() {
       </div>
       <div class="wk-btns"><button class="btn" id="wDocx" style="background:#2b579a;box-shadow:0 3px 0 #173361">📄 Word</button><button class="btn" id="wPptx" style="background:#C43E1C;box-shadow:0 3px 0 #7d2712">📊 PPT</button><button class="btn" id="wPdf" style="background:#B71C1C;box-shadow:0 3px 0 #6d1010">📕 PDF</button><button class="btn" id="wAll" style="background:linear-gradient(100deg,#5b6475,#18224f)">⬇ 근무자 조치 3종</button></div>`;
     if (p.f.workers && !/명$/.test(p.f.workers)) $('#w_name').value = p.f.workers;
+    try { if (window.StecMaster && StecMaster.rosterAttach) StecMaster.rosterAttach('stlr', $('#w_name'), p.site && p.site.name, r => { /* v1.12 👥 인원명부에서 고른 사람 */
+      if (r.duty || r.job) $('#w_role').value = [r.duty, r.job_kind].filter(Boolean).join(' · ');
+      if (r.hire) $('#w_join').value = r.hire.replace(/-/g, '.');
+      if (r.work_type && !$('#w_shift').value) $('#w_shift').value = r.work_type; }); } catch (e) { }
     ['w_repeat', 'w_level'].forEach(id => $('#' + id).onchange = updRec);
     $('#wDocx').onclick = () => runWorker('docx'); $('#wPptx').onclick = () => runWorker('pptx'); $('#wPdf').onclick = () => runWorker('pdf'); $('#wAll').onclick = () => runWorker('all');
   }
